@@ -15,10 +15,15 @@ endDate.setMonth(endDate.getMonth() + 1);
 const startStr = startDate.toISOString().split('T')[0];
 const endStr = endDate.toISOString().split('T')[0];
 
-const formatCzech = (date: Date) => 
+const formatCzechShort = (date: Date) =>
   `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.`;
 
-const termLabel = `${formatCzech(startDate)} - ${formatCzech(endDate)}${endDate.getFullYear()}`;
+const formatCzechFull = (date: Date) =>
+  `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}`;
+
+const termLabel = startDate.getFullYear() === endDate.getFullYear()
+  ? `${formatCzechShort(startDate)} - ${formatCzechShort(endDate)}${endDate.getFullYear()}`
+  : `${formatCzechFull(startDate)} - ${formatCzechFull(endDate)}`;
 
 let termId: number;
 
